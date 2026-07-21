@@ -1,4 +1,18 @@
 {
   "name": "FoodHubApp",
-  "displayName": "FoodHubApp"
+  "displayName": "FoodHubApp",
+  "expo": {
+    "name": "FoodHubApp",
+    "slug": "foodhub",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro"
+    },
+    "experiments": {
+      "baseUrl": "/foodhub"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
 }
