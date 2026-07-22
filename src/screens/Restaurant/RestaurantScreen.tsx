@@ -146,9 +146,21 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
     const isSearching = query.length > 0;
     if (isSearching && !wasSearchingRef.current) {
       isProgrammaticScroll.current = true;
-      scrollRef.current?.scrollTo({ y: heroSectionHeightRef.current, animated: true });
+      const scrollToResults = () => {
+        scrollRef.current?.scrollTo({ y: heroSectionHeightRef.current, animated: false });
+      };
+      // On mobile, focusing the search input opens the on-screen keyboard,
+      // which can trigger the browser's own "scroll focused input into
+      // view" behavior. That can land after our scroll and silently
+      // override it, so re-assert a few times while the keyboard settles.
+      scrollToResults();
+      const retryTimers = [100, 300, 600].map((delay) => setTimeout(scrollToResults, delay));
+
       if (programmaticScrollTimer.current) clearTimeout(programmaticScrollTimer.current);
-      programmaticScrollTimer.current = setTimeout(clearProgrammaticScrollFlag, 600);
+      programmaticScrollTimer.current = setTimeout(clearProgrammaticScrollFlag, 900);
+
+      wasSearchingRef.current = isSearching;
+      return () => retryTimers.forEach(clearTimeout);
     }
     wasSearchingRef.current = isSearching;
   }, [query]);
