@@ -14,7 +14,7 @@ const BackToTopButton: React.FC<BackToTopButtonProps> = ({ visible, onPress }) =
 
   return (
     <TouchableOpacity
-      className="absolute bottom-24 right-5 h-11 w-11 items-center justify-center rounded-full bg-primary"
+      className="absolute bottom-[30px] right-5 h-11 w-11 items-center justify-center rounded-full bg-primary"
       style={SHADOW}
       activeOpacity={0.85}
       onPress={onPress}

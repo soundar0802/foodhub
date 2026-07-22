@@ -48,3 +48,13 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+/* iOS Safari auto-zooms the page when a focused input's font-size is under
+   16px. Our inputs are styled smaller than that, so bump them to 16px on
+   narrow/mobile viewports to stop the zoom on focus. */
+@media (max-width: 767px) {
+  input,
+  textarea {
+    font-size: 16px !important;
+  }
+}
