@@ -9,7 +9,14 @@ export interface AddAddressModalProps {
   onSave: (address: string) => void;
 }
 
-const POSTCODE_LENGTH = 6;
+const POSTCODE_MAX_LENGTH = 8; // e.g. "EC1A 1BB", including the space
+const UK_POSTCODE_REGEX = /^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/;
+
+function formatUkPostcode(raw: string): string {
+  const cleaned = raw.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 7);
+  if (cleaned.length <= 3) return cleaned;
+  return `${cleaned.slice(0, -3)} ${cleaned.slice(-3)}`;
+}
 
 const AddAddressModal: React.FC<AddAddressModalProps> = ({ visible, onClose, onSave }) => {
   const [postcode, setPostcode] = useState('');
@@ -27,13 +34,13 @@ const AddAddressModal: React.FC<AddAddressModalProps> = ({ visible, onClose, onS
   }, [visible]);
 
   const handlePostcodeChange = (text: string) => {
-    setPostcode(text.replace(/[^0-9]/g, '').slice(0, POSTCODE_LENGTH));
+    setPostcode(formatUkPostcode(text));
     setPostcodeError(null);
   };
 
   const handleConfirmPostcode = () => {
-    if (postcode.length !== POSTCODE_LENGTH) {
-      setPostcodeError(`Postcode must be exactly ${POSTCODE_LENGTH} numbers`);
+    if (!UK_POSTCODE_REGEX.test(postcode)) {
+      setPostcodeError('Enter a valid UK postcode');
       return;
     }
     setPostcodeConfirmed(true);
@@ -79,11 +86,14 @@ const AddAddressModal: React.FC<AddAddressModalProps> = ({ visible, onClose, onS
             </View>
           ) : (
             <>
-              <View className="mb-1 flex-row gap-2.5">
+              <View className="mb-4 flex-row gap-2.5">
                 <TextInput
                   className="min-w-0 flex-1 rounded-sm border border-border bg-background-alt px-3 py-2.5 text-sm tracking-[2px] text-text-primary"
+                  placeholder="Enter postcode"
+                  placeholderTextColor={COLORS.textMuted}
+                  autoCapitalize="characters"
                   keyboardType="default"
-                  maxLength={POSTCODE_LENGTH}
+                  maxLength={POSTCODE_MAX_LENGTH}
                   value={postcode}
                   onChangeText={handlePostcodeChange}
                   autoFocus
@@ -96,7 +106,6 @@ const AddAddressModal: React.FC<AddAddressModalProps> = ({ visible, onClose, onS
                   <Text className="text-xs font-bold text-text-on-primary">Confirm</Text>
                 </TouchableOpacity>
               </View>
-              <Text className="mb-4 text-xs text-text-muted">Enter the 6-digit postcode for your area</Text>
               {postcodeError ? <Text className="-mt-3 mb-4 text-xs text-danger">{postcodeError}</Text> : null}
             </>
           )}
