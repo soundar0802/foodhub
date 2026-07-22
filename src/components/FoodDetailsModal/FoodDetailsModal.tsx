@@ -16,6 +16,7 @@ export interface FoodDetailsModalProps {
   openingTime?: string;
   onClose: () => void;
   onAddToCart: (cartItem: CartItem) => void;
+  onPressSchedule?: (cartItem: CartItem) => void;
 }
 
 const SIZES: { key: FoodSize; label: string }[] = [
@@ -35,6 +36,7 @@ const FoodDetailsModal: React.FC<FoodDetailsModalProps> = ({
   openingTime,
   onClose,
   onAddToCart,
+  onPressSchedule,
 }) => {
   const { height: screenHeight, isTablet } = useResponsive();
   const [size, setSize] = useState<FoodSize>('medium');
@@ -82,18 +84,24 @@ const FoodDetailsModal: React.FC<FoodDetailsModalProps> = ({
   const unitPrice = computeSizePrice(item.price, size) * priceMultiplier + toppingsTotal;
   const subtotal = unitPrice * qty;
 
+  const buildCartItem = (): CartItem => ({
+    uid: generateId('c'),
+    name: item.name,
+    image: item.image,
+    size,
+    unitPrice,
+    qty,
+    toppings: selectedToppings,
+    instructions: instructions.trim(),
+  });
+
   const handleAddToCart = () => {
     if (orderingDisabled) return;
-    onAddToCart({
-      uid: generateId('c'),
-      name: item.name,
-      image: item.image,
-      size,
-      unitPrice,
-      qty,
-      toppings: selectedToppings,
-      instructions: instructions.trim(),
-    });
+    onAddToCart(buildCartItem());
+  };
+
+  const handleScheduleOrder = () => {
+    onPressSchedule?.(buildCartItem());
   };
 
   return (
@@ -245,19 +253,24 @@ const FoodDetailsModal: React.FC<FoodDetailsModalProps> = ({
               <Text className="text-xs text-text-secondary">Subtotal</Text>
               <Text className="text-lg font-bold text-text-primary">{money(subtotal)}</Text>
             </View>
-            <TouchableOpacity
-              className={`flex-row items-center gap-1.5 rounded-pill px-7 py-3 ${
-                orderingDisabled ? 'bg-text-muted' : 'bg-primary'
-              }`}
-              activeOpacity={orderingDisabled ? 1 : 0.85}
-              disabled={orderingDisabled}
-              onPress={handleAddToCart}
-            >
-              {orderingDisabled && <Icon name="time-outline" color={COLORS.white} size={15} />}
-              <Text className="text-base font-bold text-text-on-primary">
-                {orderingDisabled ? `Opens ${openingTime ?? 'soon'}` : 'Add To Cart'}
-              </Text>
-            </TouchableOpacity>
+            {orderingDisabled ? (
+              <TouchableOpacity
+                className="flex-row items-center gap-1.5 rounded-pill border-[1.5px] border-primary bg-card px-4 py-2"
+                activeOpacity={0.85}
+                onPress={handleScheduleOrder}
+              >
+                <Icon name="calendar-outline" color={COLORS.primary} size={15} />
+                <Text className="text-sm font-bold text-primary">Schedule Order</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                className="flex-row items-center gap-1.5 rounded-pill bg-primary px-7 py-3"
+                activeOpacity={0.85}
+                onPress={handleAddToCart}
+              >
+                <Text className="text-base font-bold text-text-on-primary">Add To Cart</Text>
+              </TouchableOpacity>
+            )}
           </View>
         </AnimatedPressable>
       </Pressable>

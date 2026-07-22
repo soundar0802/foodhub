@@ -81,6 +81,7 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchActive, setIsSearchActive] = useState(false);
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
+  const [pendingScheduleItem, setPendingScheduleItem] = useState<CartItem | null>(null);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
   const [isSignInModalOpen, setIsSignInModalOpen] = useState(false);
   const [isOffersModalOpen, setIsOffersModalOpen] = useState(false);
@@ -214,6 +215,15 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
 
   const handleConfirmSchedule = (date: string, time: string) => {
     setScheduledOrder({ date, time });
+    if (pendingScheduleItem) {
+      addItem(pendingScheduleItem);
+      setPendingScheduleItem(null);
+    }
+  };
+
+  const handleCloseScheduleModal = () => {
+    setIsScheduleModalOpen(false);
+    setPendingScheduleItem(null);
   };
 
   const handleToggleSearch = () => {
@@ -367,6 +377,11 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
         openingTime={todayHours.open}
         onClose={() => setModalItem(null)}
         onAddToCart={handleAddToCartFromModal}
+        onPressSchedule={(cartItem) => {
+          setPendingScheduleItem(cartItem);
+          setModalItem(null);
+          setIsScheduleModalOpen(true);
+        }}
       />
 
       <CartSheet
@@ -382,7 +397,7 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
       <ScheduleOrderModal
         visible={isScheduleModalOpen}
         hours={RESTAURANT.hours}
-        onClose={() => setIsScheduleModalOpen(false)}
+        onClose={handleCloseScheduleModal}
         onConfirm={handleConfirmSchedule}
       />
 

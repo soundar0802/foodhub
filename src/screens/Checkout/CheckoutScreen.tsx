@@ -6,6 +6,8 @@ import AddAddressModal from '../../components/AddAddressModal';
 import HorizontalDragScrollView from '../../components/HorizontalDragScrollView';
 import ScheduleOrderModal from '../../components/ScheduleOrderModal';
 import PaymentMethodModal, { PAYMENT_METHODS, PaymentMethod } from '../../components/PaymentMethodModal';
+import RestaurantHeader from '../../components/RestaurantHeader';
+import RestaurantFooter from '../../components/RestaurantFooter';
 import { COLORS } from '../../constants/colors';
 import {
   COUPON_CODES,
@@ -26,7 +28,9 @@ export interface CheckoutScreenProps {
   onBack: () => void;
 }
 
-const couponBannerImage = require('../../assets/images/coupon-banner.png');
+const couponBannerImage = {
+  uri: 'https://public.touch2success.com/static/d58dfa36edf2c5d7c7a94d434859fbaf/img/1784717426phpu5chpt.jpg',
+};
 
 const panelShadow = {
   shadowColor: COLORS.shadow,
@@ -201,6 +205,7 @@ const CheckoutScreen: React.FC<CheckoutScreenProps> = ({ onBack }) => {
 
   return (
     <SafeAreaView className="flex-1 bg-background">
+      <RestaurantHeader />
       <View className="flex-row items-center gap-3 border-b border-divider px-5 py-4">
         <TouchableOpacity onPress={onBack} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           <Icon name="arrow-back" color={COLORS.textPrimary} size={22} />
@@ -392,7 +397,7 @@ const CheckoutScreen: React.FC<CheckoutScreenProps> = ({ onBack }) => {
               <Image
                 source={couponBannerImage}
                 className="mb-5 w-full rounded-md"
-                style={{ aspectRatio: 1 }}
+                style={{ aspectRatio: 750 / 450 }}
                 resizeMode="contain"
               />
 
@@ -570,6 +575,10 @@ const CheckoutScreen: React.FC<CheckoutScreenProps> = ({ onBack }) => {
               </TouchableOpacity>
               </View>
               </View>
+            </View>
+
+            <View className="mt-10">
+              <RestaurantFooter address={RESTAURANT.address} />
             </View>
           </ScrollView>
         </>

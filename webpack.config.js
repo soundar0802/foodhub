@@ -24,7 +24,7 @@ module.exports = {
       {
         test: /\.[jt]sx?$/,
         exclude:
-          /node_modules\/(?!(react-native-web|@react-native|nativewind|react-native-css-interop|react-native-calendars|react-native-swipe-gestures)\/).*/,
+          /node_modules\/(?!(react-native-web|@react-native|nativewind|react-native-css-interop|react-native-calendars|react-native-swipe-gestures|expo(-[^/]*)?|@expo)\/).*/,
         use: {
           loader: 'babel-loader',
           options: {
@@ -49,7 +49,12 @@ module.exports = {
   plugins: [
     new webpack.DefinePlugin({
       __DEV__: JSON.stringify(true),
+      'process.env.EXPO_OS': JSON.stringify('web'),
     }),
+    new webpack.NormalModuleReplacementPlugin(
+      /^node:async_hooks$/,
+      path.resolve(__dirname, 'web/shims/asyncHooks.js'),
+    ),
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, 'web/index.html'),
     }),

@@ -32,14 +32,14 @@ export function useUrlPath(): UrlRouter {
   const [path, setPath] = useState(readPath);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
     const onPopState = () => setPath(readPath());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((nextPath: string) => {
-    if (typeof window !== 'undefined' && window.history) {
+    if (typeof window !== 'undefined' && window.history?.pushState) {
       window.history.pushState(null, '', nextPath);
     }
     setPath(nextPath);
