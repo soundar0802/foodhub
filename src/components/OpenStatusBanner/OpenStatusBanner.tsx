@@ -47,7 +47,7 @@ const OpenStatusBanner: React.FC<OpenStatusBannerProps> = ({ isOpen, openTime, c
   return (
     <View
       className="mt-4 w-full max-w-[1000px] self-center flex-row items-center justify-between rounded-[10px] border bg-card px-5 py-3"
-      style={{ borderColor: accent, marginHorizontal: 40 }}
+      style={{ borderColor: accent, marginHorizontal: 56 }}
     >
       <View className="min-w-0 shrink flex-row items-center gap-2.5">
         <PulsingDot color={accent} />
