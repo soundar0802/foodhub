@@ -69,7 +69,7 @@ const SectionHeader: React.FC<{ icon: IoniconName; label: string }> = ({ icon, l
 );
 
 const AccentCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <View className="mb-5 rounded-md border border-border bg-card" style={cardShadow}>
+  <View className="mb-5 overflow-hidden rounded-md border border-border bg-card" style={cardShadow}>
     <View className="border-l-[3px] border-primary p-3.5">{children}</View>
   </View>
 );
