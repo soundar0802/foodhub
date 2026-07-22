@@ -19,6 +19,7 @@ import FloatingCartButton from '../../components/FloatingCartButton';
 import BackToTopButton from '../../components/BackToTopButton';
 import RestaurantFooter from '../../components/RestaurantFooter';
 import RestaurantHeader from '../../components/RestaurantHeader';
+import Icon from '../../components/Icon';
 import CartSheet from '../../components/CartSheet';
 import ScheduleOrderModal from '../../components/ScheduleOrderModal';
 import OpenStatusBanner from '../../components/OpenStatusBanner';
@@ -340,6 +341,14 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
             <View className="items-center justify-center py-9">
               <Text className="text-center text-[14px] text-text-secondary">
                 Couldn't load the menu: {loadError}
+              </Text>
+            </View>
+          ) : query && visibleSections.length === 0 ? (
+            <View className="items-center justify-center gap-2 py-16">
+              <Icon name="search-outline" color={COLORS.textMuted} size={32} />
+              <Text className="text-center text-base font-bold text-text-primary">No items found</Text>
+              <Text className="text-center text-sm text-text-secondary">
+                We couldn't find anything matching "{searchQuery.trim()}"
               </Text>
             </View>
           ) : (

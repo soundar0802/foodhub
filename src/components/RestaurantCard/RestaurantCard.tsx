@@ -2,8 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, Animated, Image } from 'react-native';
 import { cssInterop } from 'nativewind';
 import RatingBadge from '../RatingBadge';
-import Icon, { IoniconName } from '../Icon';
-import FacebookIcon from '../Icon/FacebookIcon';
+import Icon, { BrandIcon, IoniconName } from '../Icon';
 import { RestaurantInfo } from '../../types';
 import { COLORS } from '../../constants/colors';
 import { SHADOW } from '../../constants/spacing';
@@ -191,7 +190,7 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
                   {SOCIAL_LINKS.filter(({ key }) => restaurant.socials[key]).map(({ key, icon, color }) => (
                     <TouchableOpacity key={key} activeOpacity={0.7} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
                       {key === 'facebook' ? (
-                        <FacebookIcon color={color} size={16} />
+                        <BrandIcon name="facebook-f" color={color} size={16} />
                       ) : (
                         <Icon name={icon} color={color} size={17} />
                       )}
@@ -262,7 +261,7 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
               {SOCIAL_LINKS.filter(({ key }) => restaurant.socials[key]).map(({ key, icon, color }) => (
                 <TouchableOpacity key={key} activeOpacity={0.7} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
                   {key === 'facebook' ? (
-                    <FacebookIcon color={color} size={16} />
+                    <BrandIcon name="facebook-f" color={color} size={16} />
                   ) : (
                     <Icon name={icon} color={color} size={17} />
                   )}

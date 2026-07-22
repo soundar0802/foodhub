@@ -8,6 +8,11 @@
 }
 
 @font-face {
+  font-family: 'FontAwesome6Brands';
+  src: url('./node_modules/react-native-vector-icons/Fonts/FontAwesome6_Brands.ttf') format('truetype');
+}
+
+@font-face {
   font-family: 'Poppins';
   src: url('./src/assets/fonts/Poppins-Regular.ttf') format('truetype');
   font-weight: 400;
@@ -39,6 +44,10 @@
 
 .ionicon-glyph {
   font-family: 'Ionicons' !important;
+}
+
+.fa6-brands-glyph {
+  font-family: 'FontAwesome6Brands' !important;
 }
 
 .no-scrollbar {

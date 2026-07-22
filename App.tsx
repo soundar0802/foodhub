@@ -11,6 +11,7 @@ export default function App() {
 
   const [fontsLoaded] = useFonts({
     Ionicons: require('react-native-vector-icons/Fonts/Ionicons.ttf'),
+    FontAwesome6Brands: require('react-native-vector-icons/Fonts/FontAwesome6_Brands.ttf'),
     'Poppins-Regular': require('./src/assets/fonts/Poppins-Regular.ttf'),
     'Poppins-Medium': require('./src/assets/fonts/Poppins-Medium.ttf'),
     'Poppins-SemiBold': require('./src/assets/fonts/Poppins-SemiBold.ttf'),
