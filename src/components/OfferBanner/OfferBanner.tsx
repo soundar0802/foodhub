@@ -11,7 +11,8 @@ export interface OfferBannerProps {
 
 const OfferBanner: React.FC<OfferBannerProps> = ({ title, offersCount, onPress }) => (
   <TouchableOpacity
-    className="mx-4 mb-2 mt-3 w-full max-w-[1000px] self-center flex-row items-center justify-between rounded-md border border-border bg-card px-4 py-3"
+    className="mb-2 mt-3 w-full max-w-[1000px] self-center flex-row items-center justify-between rounded-md border border-border bg-card px-4 py-3"
+    style={{ marginHorizontal: 40 }}
     activeOpacity={0.8}
     onPress={onPress}
   >

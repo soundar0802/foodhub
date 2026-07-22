@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, Animated, Image } from 'react-native';
 import { cssInterop } from 'nativewind';
 import RatingBadge from '../RatingBadge';
 import Icon, { IoniconName } from '../Icon';
+import FacebookIcon from '../Icon/FacebookIcon';
 import { RestaurantInfo } from '../../types';
 import { COLORS } from '../../constants/colors';
 import { SHADOW } from '../../constants/spacing';
@@ -161,8 +162,8 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
 
   return (
     <Animated.View
-      className="mx-4 w-full max-w-[1000px] self-center z-10"
-      style={{ marginTop: -144, opacity: fadeAnim, transform: [{ translateY }] }}
+      className="w-full max-w-[1000px] self-center z-10"
+      style={{ marginTop: -144, marginHorizontal: 40, opacity: fadeAnim, transform: [{ translateY }] }}
     >
       <View
         className="bg-card px-5 py-5"
@@ -189,7 +190,11 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
                 <View className="flex-row items-center gap-3">
                   {SOCIAL_LINKS.filter(({ key }) => restaurant.socials[key]).map(({ key, icon, color }) => (
                     <TouchableOpacity key={key} activeOpacity={0.7} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-                      <Icon name={icon} color={color} size={17} />
+                      {key === 'facebook' ? (
+                        <FacebookIcon color={color} size={16} />
+                      ) : (
+                        <Icon name={icon} color={color} size={17} />
+                      )}
                     </TouchableOpacity>
                   ))}
 
@@ -256,7 +261,11 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
             <View className="flex-row items-center gap-3">
               {SOCIAL_LINKS.filter(({ key }) => restaurant.socials[key]).map(({ key, icon, color }) => (
                 <TouchableOpacity key={key} activeOpacity={0.7} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-                  <Icon name={icon} color={color} size={17} />
+                  {key === 'facebook' ? (
+                    <FacebookIcon color={color} size={16} />
+                  ) : (
+                    <Icon name={icon} color={color} size={17} />
+                  )}
                 </TouchableOpacity>
               ))}
 
