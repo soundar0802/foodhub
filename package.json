@@ -8,6 +8,8 @@
     "lint": "eslint .",
     "start": "react-native start",
     "web": "webpack serve --config webpack.config.js",
+    "build:web": "webpack --config webpack.config.js --mode production",
+    "deploy": "npm run build:web && gh-pages -d web-dist",
     "test": "jest"
   },
   "dependencies": {
