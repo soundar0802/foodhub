@@ -67,3 +67,16 @@
     font-size: 16px !important;
   }
 }
+
+/* The viewport meta tag's user-scalable=no is ignored by most modern mobile
+   browsers (Chrome/Firefox intentionally allow pinch-zoom regardless, for
+   accessibility). touch-action: manipulation is what actually blocks
+   pinch-zoom and double-tap-to-zoom while still allowing normal scrolling.
+   Applied broadly since react-native-web wraps content in many nested divs
+   that would otherwise keep their default touch-action. */
+html,
+body,
+#root,
+* {
+  touch-action: manipulation;
+}

@@ -35,7 +35,11 @@ const NavItem: React.FC<{ label: string; icon: IoniconName; onPress?: () => void
   </TouchableOpacity>
 );
 
-const MobileMenu: React.FC<{ visible: boolean; onClose: () => void }> = ({ visible, onClose }) => {
+const MobileMenu: React.FC<{ visible: boolean; onClose: () => void; onNavigateHome?: () => void }> = ({
+  visible,
+  onClose,
+  onNavigateHome,
+}) => {
   const opacityAnim = useRef(new Animated.Value(0)).current;
   const translateYAnim = useRef(new Animated.Value(-16)).current;
 
@@ -50,13 +54,20 @@ const MobileMenu: React.FC<{ visible: boolean; onClose: () => void }> = ({ visib
     }
   }, [visible, opacityAnim, translateYAnim]);
 
+  const handleNavItemPress = () => {
+    onClose();
+    onNavigateHome?.();
+  };
+
   return (
     <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose}>
       <View className="flex-1">
         {/* Header replica: stays fully bright and interactive — the close button lives
             here, inside the modal, so it never has to reach through to the real header. */}
         <View className="flex-row items-center justify-between border-b border-border bg-card px-5 py-3">
-          <Image source={{ uri: HEADER_LOGO_URL }} className="h-11 w-24" resizeMode="contain" />
+          <TouchableOpacity activeOpacity={0.8} onPress={handleNavItemPress}>
+            <Image source={{ uri: HEADER_LOGO_URL }} className="h-11 w-24" resizeMode="contain" />
+          </TouchableOpacity>
           <TouchableOpacity
             className="h-10 w-10 items-center justify-center rounded-pill border border-border bg-card"
             activeOpacity={0.8}
@@ -74,7 +85,7 @@ const MobileMenu: React.FC<{ visible: boolean; onClose: () => void }> = ({ visib
             onStartShouldSetResponder={() => true}
           >
             {NAV_ITEMS.map((item) => (
-              <NavItem key={item.key} label={item.label} icon={item.icon} onPress={onClose} />
+              <NavItem key={item.key} label={item.label} icon={item.icon} onPress={handleNavItemPress} />
             ))}
           </Animated.View>
         </Pressable>
@@ -83,19 +94,30 @@ const MobileMenu: React.FC<{ visible: boolean; onClose: () => void }> = ({ visib
   );
 };
 
-export default function RestaurantHeader() {
+export interface RestaurantHeaderProps {
+  onNavigateHome?: () => void;
+}
+
+export default function RestaurantHeader({ onNavigateHome }: RestaurantHeaderProps = {}) {
   const { isTablet } = useResponsive();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <View className="border-b border-border bg-card">
       <View className="w-full max-w-[1400px] flex-row items-center justify-between self-center px-5 py-3">
-        <Image source={{ uri: HEADER_LOGO_URL }} className="h-11 w-24" resizeMode="contain" />
+        <TouchableOpacity activeOpacity={0.8} onPress={onNavigateHome}>
+          <Image source={{ uri: HEADER_LOGO_URL }} className="h-11 w-24" resizeMode="contain" />
+        </TouchableOpacity>
 
         {isTablet ? (
           <View className="flex-row flex-wrap items-center gap-x-6 gap-y-2">
             {NAV_ITEMS.map((item) => (
-              <TouchableOpacity key={item.key} className="flex-row items-center gap-1.5" activeOpacity={0.7}>
+              <TouchableOpacity
+                key={item.key}
+                className="flex-row items-center gap-1.5"
+                activeOpacity={0.7}
+                onPress={onNavigateHome}
+              >
                 <Icon name={item.icon} color={COLORS.textPrimary} size={15} />
                 <Text className="text-sm font-semibold text-text-primary">{item.label}</Text>
               </TouchableOpacity>
@@ -113,7 +135,9 @@ export default function RestaurantHeader() {
         )}
       </View>
 
-      {!isTablet ? <MobileMenu visible={isMenuOpen} onClose={() => setIsMenuOpen(false)} /> : null}
+      {!isTablet ? (
+        <MobileMenu visible={isMenuOpen} onClose={() => setIsMenuOpen(false)} onNavigateHome={onNavigateHome} />
+      ) : null}
     </View>
   );
 }

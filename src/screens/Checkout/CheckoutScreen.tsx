@@ -205,7 +205,7 @@ const CheckoutScreen: React.FC<CheckoutScreenProps> = ({ onBack }) => {
 
   return (
     <SafeAreaView className="flex-1 bg-background">
-      <RestaurantHeader />
+      <RestaurantHeader onNavigateHome={onBack} />
       <View className="flex-row items-center gap-3 border-b border-divider px-5 py-4">
         <TouchableOpacity onPress={onBack} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           <Icon name="arrow-back" color={COLORS.textPrimary} size={22} />

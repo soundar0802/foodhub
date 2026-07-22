@@ -170,26 +170,27 @@ export default function RestaurantFooter({ address = '123 High Street\nLondon SW
         <View style={styles.bottomBar}>
           <View style={styles.bottomInner}>
 
-            <Text style={styles.bottomText}>{'© 2026. All Rights Reserved.'}</Text>
-
+            <View style={styles.appDownload}>
+              <Text style={styles.appSubtitle}>Download our App</Text>
+              {/* <Text style={styles.appTitle}>Get Exclusive Discounts!</Text> */}
+              <View style={styles.appBadges}>
+                <TouchableOpacity onPress={() => open('https://apps.apple.com')} accessibilityRole="link">
+                  <Image source={require('../../assets/images/appstore.png')} style={{ width: 100, height: 40 }} resizeMode="contain" />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => open('https://play.google.com')} accessibilityRole="link">
+                  <Image source={require('../../assets/images/playstore.png')} style={{ width: 100, height: 40 }} resizeMode="contain" />
+                </TouchableOpacity>
+              </View>
+            </View>
             <Image
               source={require('../../assets/images/cards.svg')}
               style={{ width: 183, height: 25 }}
               resizeMode="contain"
             />
 
-            <View style={styles.appDownload}>
-              <Text style={styles.appSubtitle}>Download our App</Text>
-              {/* <Text style={styles.appTitle}>Get Exclusive Discounts!</Text> */}
-              <View style={styles.appBadges}>
-                <TouchableOpacity onPress={() => open('https://apps.apple.com')} accessibilityRole="link">
-                  <Image source={require('../../assets/images/appstore.png')} style={{ width: 135, height: 40 }} resizeMode="contain" />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => open('https://play.google.com')} accessibilityRole="link">
-                  <Image source={require('../../assets/images/playstore.png')} style={{ width: 135, height: 40 }} resizeMode="contain" />
-                </TouchableOpacity>
-              </View>
-            </View>
+            
+
+            <Text style={styles.bottomText}>{'© 2026. All Rights Reserved.'}</Text>
 
           </View>
         </View>

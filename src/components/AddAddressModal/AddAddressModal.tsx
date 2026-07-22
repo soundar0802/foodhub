@@ -81,10 +81,8 @@ const AddAddressModal: React.FC<AddAddressModalProps> = ({ visible, onClose, onS
             <>
               <View className="mb-1 flex-row gap-2.5">
                 <TextInput
-                  className="flex-1 rounded-sm border border-border bg-background-alt px-3 py-2.5 text-sm tracking-[2px] text-text-primary"
-                  placeholder="e.g. 123456"
-                  placeholderTextColor={COLORS.textMuted}
-                  keyboardType="number-pad"
+                  className="min-w-0 flex-1 rounded-sm border border-border bg-background-alt px-3 py-2.5 text-sm tracking-[2px] text-text-primary"
+                  keyboardType="default"
                   maxLength={POSTCODE_LENGTH}
                   value={postcode}
                   onChangeText={handlePostcodeChange}

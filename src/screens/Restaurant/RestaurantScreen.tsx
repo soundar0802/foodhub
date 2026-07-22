@@ -133,12 +133,25 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
   const sectionRefs = useRef<Record<string, View | null>>({});
   const isProgrammaticScroll = useRef(false);
   const programmaticScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const heroSectionHeightRef = useRef(0);
 
   useEffect(() => {
     return () => {
       if (programmaticScrollTimer.current) clearTimeout(programmaticScrollTimer.current);
     };
   }, []);
+
+  const wasSearchingRef = useRef(false);
+  useEffect(() => {
+    const isSearching = query.length > 0;
+    if (isSearching && !wasSearchingRef.current) {
+      isProgrammaticScroll.current = true;
+      scrollRef.current?.scrollTo({ y: heroSectionHeightRef.current, animated: true });
+      if (programmaticScrollTimer.current) clearTimeout(programmaticScrollTimer.current);
+      programmaticScrollTimer.current = setTimeout(clearProgrammaticScrollFlag, 600);
+    }
+    wasSearchingRef.current = isSearching;
+  }, [query]);
 
   const handleBannerLoad = useCallback(() => {
     Animated.timing(bannerFade, { toValue: 1, duration: 450, useNativeDriver: true }).start();
@@ -275,7 +288,12 @@ const RestaurantScreen: React.FC<RestaurantScreenProps> = ({ onNavigateToCheckou
         scrollEventThrottle={16}
       >
         {/* --- Hero banner + restaurant card (index 0, scrolls away) --- */}
-        <View className="bg-background">
+        <View
+          className="bg-background"
+          onLayout={(event) => {
+            heroSectionHeightRef.current = event.nativeEvent.layout.height;
+          }}
+        >
           <View
             className="w-full justify-center overflow-hidden bg-background-alt"
             style={{ height: BANNER_HEIGHT }}
