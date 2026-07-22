@@ -1,5 +1,15 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView, TextInput, Alert } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  ScrollView,
+  TextInput,
+  Alert,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon, { IoniconName } from '../../components/Icon';
 import AddAddressModal from '../../components/AddAddressModal';
@@ -8,6 +18,7 @@ import ScheduleOrderModal from '../../components/ScheduleOrderModal';
 import PaymentMethodModal, { PAYMENT_METHODS, PaymentMethod } from '../../components/PaymentMethodModal';
 import RestaurantHeader from '../../components/RestaurantHeader';
 import RestaurantFooter from '../../components/RestaurantFooter';
+import BackToTopButton from '../../components/BackToTopButton';
 import { COLORS } from '../../constants/colors';
 import {
   COUPON_CODES,
@@ -31,6 +42,8 @@ export interface CheckoutScreenProps {
 const couponBannerImage = {
   uri: 'https://public.touch2success.com/static/d58dfa36edf2c5d7c7a94d434859fbaf/img/1784717426phpu5chpt.jpg',
 };
+
+const BACK_TO_TOP_THRESHOLD = 150;
 
 const panelShadow = {
   shadowColor: COLORS.shadow,
@@ -101,6 +114,17 @@ const CheckoutScreen: React.FC<CheckoutScreenProps> = ({ onBack }) => {
   const [catalog, setCatalog] = useState<FoodItem[]>([]);
 
   const [placedOrder, setPlacedOrder] = useState<{ total: string; reference: string } | null>(null);
+
+  const scrollRef = useRef<ScrollView>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    setShowBackToTop(event.nativeEvent.contentOffset.y > BACK_TO_TOP_THRESHOLD);
+  };
+
+  const handleScrollToTop = () => {
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -232,9 +256,12 @@ const CheckoutScreen: React.FC<CheckoutScreenProps> = ({ onBack }) => {
       ) : cart.length === 0 ? null : (
         <>
           <ScrollView
+            ref={scrollRef}
             contentContainerClassName={isTablet ? 'p-5' : 'p-2.5'}
             style={{ flex: 1 }}
             showsVerticalScrollIndicator={false}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
           >
             <View className="w-full max-w-[1320px] self-center">
               {!isOpen ? (
@@ -581,6 +608,8 @@ const CheckoutScreen: React.FC<CheckoutScreenProps> = ({ onBack }) => {
               <RestaurantFooter address={RESTAURANT.address} />
             </View>
           </ScrollView>
+
+          <BackToTopButton visible={showBackToTop} onPress={handleScrollToTop} />
         </>
       )}
 
